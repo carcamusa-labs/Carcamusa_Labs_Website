@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redirecting…</title>
+    <script>
+      (function () {
+        var path = location.pathname + location.search + location.hash;
+        if (path.indexOf("/pleromaworlds") === 0) {
+          // GitHub Pages has no SPA rewrite; stash path and bounce to the SPA root.
+          try {
+            sessionStorage.setItem("pleroma-spa-redirect", path);
+          } catch (e) {}
+          location.replace("/pleromaworlds/");
+          return;
+        }
+        location.replace("/");
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting…</p>
+  </body>
+</html>

@@ -27,14 +27,25 @@ function copyStaticAndSpaFallback(): Plugin {
       if (existsSync(legal)) {
         cpSync(legal, join(dist, "legal"), { recursive: true });
       }
+      // Provisional Pleroma web SPA (built export copied into repo/pleromaworlds)
+      const pleroma = join(root, "pleromaworlds");
+      if (existsSync(pleroma)) {
+        cpSync(pleroma, join(dist, "pleromaworlds"), { recursive: true });
+      }
       // Google Search Console HTML verification files (must be at site root)
       for (const name of readdirSync(root)) {
         if (!/^google[a-f0-9]+\.html$/i.test(name)) continue;
         copyFileSync(join(root, name), join(dist, name));
       }
-      const indexHtml = join(dist, "index.html");
-      if (existsSync(indexHtml)) {
-        copyFileSync(indexHtml, join(dist, "404.html"));
+      // Custom 404: deep-link SPA under /pleromaworlds, else marketing home
+      const notFound = join(root, "404.html");
+      if (existsSync(notFound)) {
+        copyFileSync(notFound, join(dist, "404.html"));
+      } else {
+        const indexHtml = join(dist, "index.html");
+        if (existsSync(indexHtml)) {
+          copyFileSync(indexHtml, join(dist, "404.html"));
+        }
       }
     },
   };
