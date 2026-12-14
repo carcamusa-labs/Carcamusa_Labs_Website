@@ -1,4 +1,7 @@
 node_modules
+# Expo web export stores hashed runtime assets under this path (wasm, fonts).
+!pleromaworlds/assets/
+!pleromaworlds/assets/**
 dist
 .DS_Store
 *.local
